@@ -24,15 +24,15 @@ const visionParagraphs = [
 	];
 ---
 
-<section class="py-12 px-2 md:py-20 md:px-12 bg-gray-50">
-  <div class="w-full mx-auto md:flex items-center md:gap-16">
+<section class="py-10 sm:py-12 md:py-16 lg:py-20 px-4 sm:px-6 md:px-8 lg:px-12 bg-gray-50">
+  <div class="w-full max-w-7xl mx-auto md:flex items-center gap-8 md:gap-12 lg:gap-16">
     <div
-      class="w-full md:w-1/2"
+      class="w-full md:w-1/2 mb-8 md:mb-0"
     >
-      <div class="flex items-center md:gap-4 mb-2">
-        <h2 class="text-4xl md:text-7xl md:mb-3">Nuestra visión</h2>
+      <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">Nuestra visión</h2>
       </div>
-      <p class="text-xl md:text-3xl text-gray-700 mb-4 md:mb-12">
+      <p class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl text-gray-700 mb-6 sm:mb-8 md:mb-10 lg:mb-12 leading-relaxed">
         Ser{' '}
         <span class="color-secondary font-bold">
           agente de carga internacional líder,
@@ -44,14 +44,14 @@ const visionParagraphs = [
         </span>{' '}
         a los cambios del entorno global.
       </p>
-      <h3 class="text-3xl md:text-6xl mb-6 color-secondary">Nuestros valores</h3>
-      <ul class="mt-4 space-y-6">
+      <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-4 sm:mb-5 md:mb-6 color-secondary font-bold">Nuestros valores</h3>
+      <ul class="mt-3 sm:mt-4 space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6">
         {visionParagraphs.map((item) => (
-          <li class="flex items-center gap-4">
-            <p class="text-xl md:text-3xl font-bold color-secondary text-justify">
-              <span class="text-yellow-400 text-4xl mr-2">•</span>
+          <li class="flex items-start gap-2 sm:gap-3 md:gap-4">
+            <span class="text-yellow-400 text-2xl sm:text-3xl md:text-4xl flex-shrink-0 mt-1">•</span>
+            <p class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold color-secondary">
               {item.title}:{' '}
-              <span class="text-lg md:text-2xl font-light text-gray-700">
+              <span class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-light text-gray-700">
                 {item.text}
               </span>
             </p>
@@ -60,12 +60,13 @@ const visionParagraphs = [
       </ul>
     </div>
     <div
-      class="w-1/2"
+      class="w-full md:w-1/2 hidden md:block"
     >
       <img
         src={ImgVision}
-        alt="Nuestra Historia"
-        class="rounded-2xl shadow-lg md:block hidden"
+        alt="Nuestra Visión"
+        loading="lazy"
+        class="rounded-2xl shadow-lg w-full h-auto object-cover"
       />
     </div>
   </div>

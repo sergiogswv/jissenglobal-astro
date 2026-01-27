@@ -3,22 +3,24 @@ const alacatLogo = "/images/logo/alacat_logo.png";
 const amacargaLogo = "/images/logo/amacarga_logo.webp";
 ---
 
-<section class="bg-gray-50">
-	<div class="max-w-lg mx-auto">
-		<div class="grid md:grid-cols-2 gap-6 md:gap-12">
-			<div class="p-6 md:p-8">
+<section class="bg-gray-50 py-8 sm:py-10 md:py-12">
+	<div class="max-w-5xl mx-auto px-4">
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-10 lg:gap-12 items-center">
+			<div class="p-4 sm:p-6 md:p-8 flex items-center justify-center">
 				<img
+					loading="lazy"
 					src={amacargaLogo}
-					alt="Logo empresa en blanco"
-					class="w-full h-auto object-cover"
+					alt="Logo AMACARGA"
+					class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-full h-auto object-contain"
 				/>
 			</div>
 
-			<div class="p-6 md:p-8">
+			<div class="p-4 sm:p-6 md:p-8 flex items-center justify-center">
 				<img
+					loading="lazy"
 					src={alacatLogo}
-					alt="Logo empresa en blanco"
-					class="w-full h-auto object-cover"
+					alt="Logo ALACAT"
+					class="w-full max-w-[280px] sm:max-w-[320px] md:max-w-full h-auto object-contain"
 				/>
 			</div>
 		</div>

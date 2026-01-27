@@ -2,15 +2,15 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 const { title, description } = Astro.props;
-const image = '/images/logo/logotipo_original.png';
-const url = Astro.url;
 const siteUrl = 'https://www.jissenglobal.com'
+const image = `${siteUrl}/images/logo/logotipo_original.png`;
+const url = Astro.url;
 const currentPath = Astro.url.pathname
 const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +30,7 @@ const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 		<meta property="og:image" content={image} />
 		<meta property="og:url" content={url} />
 		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Jissen Global" />
 
 		<!-- Twitter Cards -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -53,6 +54,22 @@ const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 				"address": {
 					"@type": "PostalAddress",
 					"addressCountry": "MX"
+				}
+			}
+		</script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"name": "Jissen Global",
+				"url": "https://www.jissenglobal.com",
+				"potentialAction": {
+					"@type": "SearchAction",
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "https://www.jissenglobal.com/search?q={search_term_string}"
+					},
+					"query-input": "required name=search_term_string"
 				}
 			}
 		</script>

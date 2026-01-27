@@ -5,31 +5,33 @@ const IconPrincipal = '/icons/Mesa de trabajo 23.png';
 const text = '/titles/contact_text.png';
 ---
 
-<section class="relative w-full h-auto md:auto mx-auto overflow-hidden mb-3.5 md:mb-0">
+<section class="relative w-full h-[50vh] sm:h-[55vh] md:h-[65vh] lg:h-[75vh] xl:h-auto mx-auto overflow-hidden mb-3.5 md:mb-0">
 	<a href="/">
 		<img
 			src={LogoPrincipal}
 			alt="Logo empresa en blanco"
-			class="absolute w-[17%] sm:w-[15%] md:w-[10%] left-4 sm:left-6 md:left-8 lg:left-10 top-4 sm:top-6 md:top-14 lg:top-14 h-auto object-contain z-10 transition-all duration-300 hover:opacity-90"
+			fetchpriority="high"
+			class="absolute w-[20%] sm:w-[17%] md:w-[12%] lg:w-[10%] left-3 sm:left-4 md:left-6 lg:left-10 top-3 sm:top-4 md:top-8 lg:top-14 h-auto object-contain z-10 transition-all duration-300 hover:opacity-90"
 		/>
 	</a>
-	<div class="flex w-full relative">
+	<div class="flex w-full relative h-[50vh] sm:h-[55vh] md:h-[65vh] lg:h-[75vh] xl:h-auto">
 		<img
 			src={BannerPrincipal}
-			alt={'Imagen de banner principal para seccion de nosotros'}
-			class="w-full h-[500px] object-cover md:h-auto"
+			alt={'Imagen de banner principal para seccion de contacto'}
+			fetchpriority="high"
+			class="w-full h-full object-cover"
 		/>
 
-		<div class="absolute inset-0">
+		<div class="absolute inset-0 flex flex-col justify-end md:justify-center px-3 sm:px-4 md:px-6 lg:px-10 pb-6 sm:pb-8 md:pb-0">
 			<img
 				src={IconPrincipal}
 				alt="Construimos Conexiones"
-				class="w-1/5 md:w-1/10 absolute z-30 left-5 md:left-10 bottom-36 md:top-3/8"
+				class="w-[22%] sm:w-[20%] md:w-[15%] lg:w-[12%] xl:w-[10%] h-auto mb-4 sm:mb-6 md:mb-8 lg:mb-10"
 			/>
 			<img
 				src={text}
 				alt="Tu carga, nuestra prioridad"
-				class="w-2/4 sm:w-2/5 md:w-2/5 absolute z-30 left-4 md:left-4 bottom-10 sm:bottom-10 md:top-4/7"
+				class="w-[70%] sm:w-[65%] md:w-[55%] lg:w-[45%] xl:w-[40%] h-auto"
 			/>
 		</div>
 	</div>

@@ -14,7 +14,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  site: 'https://jissenglobal.com',
+  site: 'https://www.jissenglobal.com',
   integrations: [sitemap()],
   output: 'server',
   adapter: vercel()
