@@ -6,12 +6,13 @@ import Welcome from '../components/home/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/home/Footer.astro';
 import FaqPreview from '../components/home/FaqPreview.astro';
+
+const title = 'Importación y Comercio Internacional | Jissen Global';
+const description = 'Jissen Global es tu socio estratégico en importación y comercio internacional. Soluciones logísticas eficientes para conectar tu negocio con el mundo.';
 ---
 
-<Layout
-	title="Importación y Comercio Internacional | Jissen Global"
-	description="Jissen Global es tu socio estratégico en importación y comercio internacional"
->
+<Layout title={title} description={description}>
+	<h1 class="sr-only">{title}</h1>
 	<Welcome />
 	<Points />
 	<Services />

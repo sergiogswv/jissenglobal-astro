@@ -15,7 +15,15 @@ export default defineConfig({
   },
 
   site: 'https://www.jissenglobal.com',
-  integrations: [sitemap()],
+  trailingSlash: 'never',
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404') && !page.includes('/api/'),
+      changefreq: 'weekly',
+      lastmod: new Date(),
+      priority: 0.7,
+    }),
+  ],
   output: 'server',
   adapter: vercel()
 });

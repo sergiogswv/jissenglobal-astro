@@ -3,12 +3,51 @@ import Principal from '../components/faq/Principal.astro';
 import FaqSection from '../components/faq/FaqSection.astro';
 import Footer from '../components/faq/Footer.astro';
 import Layout from '../layouts/Layout.astro';
+import { faqCategories } from '../data/faq';
+
+const title = 'Preguntas Frecuentes | Jissen Global';
+const description = 'Encuentra respuestas a las preguntas más comunes sobre nuestros servicios de logística y comercio internacional.';
+const canonicalUrl = 'https://www.jissenglobal.com/faq';
+
+const allQuestions = faqCategories.flatMap((category) =>
+	category.questions.map((item) => ({
+		'@type': 'Question' as const,
+		name: item.question,
+		acceptedAnswer: {
+			'@type': 'Answer' as const,
+			text: item.emails
+				? `${item.answer} ${item.emails.map((e) => `${e.label}: ${e.email}`).join(', ')}`
+				: item.answer,
+		},
+	}))
+);
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	name: title,
+	description,
+	url: canonicalUrl,
+	mainEntity: allQuestions,
+};
+
+const breadcrumbSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.jissenglobal.com/' },
+		{ '@type': 'ListItem', position: 2, name: 'Preguntas Frecuentes', item: canonicalUrl },
+	],
+};
 ---
 
-<Layout
-	title="Preguntas Frecuentes | Jissen Global"
-	description="Encuentra respuestas a las preguntas más comunes sobre nuestros servicios de logística y comercio internacional"
->
+<Layout title={title} description={description}>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+
+	<h1 class="sr-only">{title}</h1>
 	<Principal />
 	<FaqSection />
 	<Footer />

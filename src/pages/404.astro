@@ -1,10 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+Astro.response.status = 404;
+Astro.response.statusText = 'Not Found';
 ---
 
 <Layout
 	title="Página no encontrada | Jissen Global"
-	description="La página que buscas no existe o ha sido movida"
+	description="La página que buscas no está disponible o ha sido movida. Regresa al inicio o contáctanos para ayudarte."
+	noindex={true}
 >
 	<main class="min-h-screen flex items-center justify-center bg-gray-50 px-4">
 		<div class="max-w-2xl mx-auto text-center">
@@ -13,19 +17,20 @@ import Layout from '../layouts/Layout.astro';
 				<img
 					src="/images/logo/logotipo_original.png"
 					alt="Jissen Global Logo"
+					loading="eager"
 					class="w-48 md:w-64 mx-auto"
 				/>
 			</div>
 
 			<!-- Error 404 -->
-			<h1 class="text-8xl md:text-9xl font-bold color-primary mb-4">
+			<p class="text-8xl md:text-9xl font-bold color-primary mb-4" aria-hidden="true">
 				404
-			</h1>
+			</p>
 
 			<!-- Mensaje -->
-			<h2 class="text-3xl md:text-4xl font-bold color-secondary mb-4">
+			<h1 class="text-3xl md:text-4xl font-bold color-secondary mb-4">
 				Página no encontrada
-			</h2>
+			</h1>
 			<p class="text-xl md:text-2xl text-gray-600 mb-8">
 				Lo sentimos, la página que buscas no existe o ha sido movida.
 			</p>
