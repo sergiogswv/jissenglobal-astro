@@ -7,17 +7,28 @@ import Vision from '../components/about/Vision.astro';
 import Layout from '../layouts/Layout.astro';
 
 const title = 'Sobre Nosotros | Jissen Global';
+const description = 'Jissen Global es tu socio estratégico en importación y comercio internacional. Conoce nuestra misión, visión y compromiso con tu éxito empresarial.';
+const canonicalUrl = 'https://www.jissenglobal.com/about';
+
+const breadcrumbSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.jissenglobal.com/' },
+		{ '@type': 'ListItem', position: 2, name: 'Sobre Nosotros', item: canonicalUrl },
+	],
+};
 ---
 
-<Layout
-	title={title}
-	description="Jissen Global es tu socio estratégico en importación y comercio internacional. Conoce nuestra misión, visión y compromiso con tu éxito empresarial."
->
+<Layout title={title} description={description}>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+
+	<h1 class="sr-only">{title}</h1>
 	<Principal />
 	<Description />
-
 	<Mision />
 	<Vision />
-
 	<NextLevel />
 </Layout>

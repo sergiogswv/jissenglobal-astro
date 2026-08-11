@@ -1,12 +1,26 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
-const { title, description } = Astro.props;
-const siteUrl = 'https://www.jissenglobal.com'
-const image = `${siteUrl}/images/logo/logotipo_original.png`;
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	noindex?: boolean;
+}
+
+const DEFAULT_TITLE = 'Jissen Global';
+const DEFAULT_DESCRIPTION = 'Soluciones eficientes de logística y transporte internacional para conectar tu negocio con el mundo.';
+
+const props = Astro.props;
+const title = props.title?.trim() || DEFAULT_TITLE;
+const description = props.description?.trim() || DEFAULT_DESCRIPTION;
+
+const siteUrl = 'https://www.jissenglobal.com';
+const image = props.image || `${siteUrl}/images/logo/logotipo_original.png`;
 const url = Astro.url;
-const currentPath = Astro.url.pathname
-const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
+const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonicalUrl = `${siteUrl}${normalizedPath === '/' ? '' : normalizedPath}`;
 ---
 
 <!doctype html>
@@ -16,7 +30,7 @@ const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/images/logo/logotipo_original.svg" />
 		<meta name="description" content={description} />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={props.noindex ? 'noindex, nofollow' : 'index, follow'} />
 		<title>{title}</title>
 
 		<link rel="canonical" href={canonicalUrl} />
@@ -31,6 +45,7 @@ const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 		<meta property="og:url" content={url} />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Jissen Global" />
+		<meta property="og:locale" content="es_MX" />
 
 		<!-- Twitter Cards -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -40,9 +55,8 @@ const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 
 		<meta name="google-site-verification" content="TTL0yyVI5pP1CwHuhceWu2pz_TzZO7wiYtCXkiFPFAc" />
 
-		<!-- Favicon -->
-		<link rel="icon" type="image/png" href="/images/logo/logotipo.png" />
 		<link rel="preload" href="/images/logo/logotipo_original.png" as="image" />
+
 		<script type="application/ld+json">
 			{
 				"@context": "https://schema.org",
@@ -62,17 +76,11 @@ const canonicalUrl = `${siteUrl}${currentPath === '/' ? '' : currentPath}`
 				"@context": "https://schema.org",
 				"@type": "WebSite",
 				"name": "Jissen Global",
-				"url": "https://www.jissenglobal.com",
-				"potentialAction": {
-					"@type": "SearchAction",
-					"target": {
-						"@type": "EntryPoint",
-						"urlTemplate": "https://www.jissenglobal.com/search?q={search_term_string}"
-					},
-					"query-input": "required name=search_term_string"
-				}
+				"url": "https://www.jissenglobal.com"
 			}
 		</script>
+
+		<slot name="head" />
 	</head>
 	<body>
 		<Navbar />

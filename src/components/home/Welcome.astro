@@ -32,8 +32,9 @@ const LogoPrincipal = '/images/logo/logotipo_blanco.png';
 	<a href="/">
 		<img
 			src={LogoPrincipal}
-			alt="Logo empresa en blanco"
+			alt="Logo de Jissen Global en blanco"
 			fetchpriority="high"
+			loading="eager"
 			class="absolute w-[20%] sm:w-[17%] md:w-[12%] lg:w-[8%] xl:w-[7%] 2xl:w-[6%] left-3 sm:left-4 md:left-6 lg:left-10 top-3 sm:top-4 md:top-6 lg:top-10 h-auto object-contain z-10 transition-all duration-300 hover:opacity-90"
 		/>
 	</a>
@@ -43,15 +44,15 @@ const LogoPrincipal = '/images/logo/logotipo_blanco.png';
 				<div class="w-full flex-shrink-0 flex flex-col items-center justify-center gap-4 relative h-[50vh] sm:h-[55vh] md:h-[65vh] lg:h-[75vh] xl:h-[calc(100vh-10rem)]">
 					<img
 						src={slide.image}
-						alt={`Imagen ${index + 1}`}
-						fetchpriority={index === 0 ? "high" : undefined}
-						loading={index === 0 ? undefined : "lazy"}
+						alt={index === 0 ? 'Banner principal de Jissen Global: soluciones logísticas internacionales' : 'Banner alternativo de Jissen Global mostrando transporte de carga'}
+						fetchpriority={index === 0 ? 'high' : undefined}
+						loading={index === 0 ? 'eager' : 'lazy'}
 						class="w-full h-full object-cover absolute inset-0"
 					/>
 					<img
 						src={slide.textImage}
-						alt={`Texto ${index + 1}`}
-						loading={index === 0 ? undefined : "lazy"}
+						alt={index === 0 ? 'Eslogan principal de Jissen Global sobre logística internacional' : 'Mensaje secundario de Jissen Global sobre comercio global'}
+						loading={index === 0 ? 'eager' : 'lazy'}
 						class={`${index % 2 === 0 ? 'left-3 sm:left-4 md:left-6 lg:left-10' : 'right-3 sm:right-4 md:right-6 lg:right-10'} w-[92%] sm:w-[85%] md:w-[70%] lg:w-[50%] xl:w-[42%] 2xl:w-[38%] h-auto absolute z-10 top-[35%] sm:top-[38%] md:top-[40%] lg:top-[42%] -translate-y-1/2`}
 					/>
 					<a

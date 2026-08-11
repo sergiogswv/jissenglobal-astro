@@ -2,27 +2,44 @@
 // Página de Aviso de Privacidad para Jissen Global
 import Layout from '../layouts/Layout.astro';
 
+const title = 'Aviso de Privacidad | Jissen Global';
+const description = 'Conoce nuestro aviso de privacidad y cómo protegemos tus datos personales en Jissen Global.';
+const canonicalUrl = 'https://www.jissenglobal.com/privacy';
+
+const breadcrumbSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.jissenglobal.com/' },
+		{ '@type': 'ListItem', position: 2, name: 'Aviso de Privacidad', item: canonicalUrl },
+	],
+};
+
 const BannerPrincipal = '/images/banner_privacy.webp';
 const LogoPrincipal = '/images/logo/logotipo_blanco.png';
 const TitleImage = '/titles/title_privacy.webp';
 ---
 
-<Layout
-	title="Aviso de Privacidad - Jissen Global"
-	description="Conoce nuestro aviso de privacidad y cómo protegemos tus datos personales en Jissen Global."
->
+<Layout title={title} description={description}>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+
+	<h1 class="sr-only">{title}</h1>
 	<section class="relative w-full h-[50vh] md:h-[60vh] mx-auto overflow-hidden">
 		<a href="/">
 			<img
 				src={LogoPrincipal}
-				alt="Logo empresa en blanco"
+				alt="Logo de Jissen Global en blanco"
+				loading="eager"
 				class="absolute inset-0 w-2/12 md:w-1/12 left-10 mt-6 object-cover transition-opacity duration-1000 opacity-100 z-10"
 			/>
 		</a>
 		<div class="flex w-full relative">
 			<img
 				src={BannerPrincipal}
-				alt={'Banner de Aviso de Privacidad'}
+				alt="Banner del aviso de privacidad de Jissen Global"
+				loading="eager"
 				class="w-full h-[50vh] object-cover md:h-[60vh]"
 			/>
 
